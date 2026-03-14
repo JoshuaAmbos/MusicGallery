@@ -21,7 +21,7 @@ class MusicController extends Controller
      */
     public function create()
     {
-        //
+        return view('musics.create');
     }
 
     /**
@@ -29,7 +29,14 @@ class MusicController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $request->validate([
+            'name'=>'required',
+            'artist'=>'required',
+            'genre'=>'required',   
+        ]);
+
+        Music::create($request->all());
+        return redirect()->route('musics.index')->with('success','Music added successfully!');
     }
 
     /**
@@ -43,24 +50,33 @@ class MusicController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(string $id)
+    public function edit(Music $music)
     {
-        //
+        return view('musics.edit', compact('music'));
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
+    public function update(Request $request, Music $music)
     {
-        //
+        $request->validate([
+            'name'=>'required',
+            'artist'=>'required',
+            'genre'=>'required',
+        ]);
+
+        $music->update($request->all());
+        return redirect()->route('musics.index')->with('success','Music updated successfully');
+
     }
 
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
+    public function destroy(Music $music)
     {
-        //
+        $music->delete();
+        return redirect()->route('musics.index')->with('success','Music deleted successfully!');
     }
 }

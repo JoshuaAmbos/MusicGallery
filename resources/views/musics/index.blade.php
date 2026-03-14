@@ -22,9 +22,17 @@
     <!-- add music section -->
         <h1>Music</h1>
 
-        <button type="button" class="btn btn-outline-dark mb-3">
-            Create Music
-        </button>
+        <!-- alert notification -->
+        @if(session('success'))
+            <div class="alert alert-success alert-dismissible fade show" role="alert">
+                {{ session('success') }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        @endif
+
+        <a href="{{ route('musics.create') }}" class="btn btn-outline-dark mb-4 px-3 py-1 text-decoration-none">
+            <span class="fs-6">+</span> Create Music
+        </a>
 
         @forelse ($musics as $music)
                 <div class="character-item d-flex justify-content-between align-items-start" 
@@ -48,8 +56,7 @@
                         
                         <ul class="dropdown-menu dropdown-menu-end">
                             <li>
-                                <a class="dropdown-item d-flex align-items-center" 
-                                    href="{{ route('musics.edit', $music->id) }}">
+                                <a class="dropdown-item d-flex align-items-center" href="{{ route('musics.edit', $music->id) }}">
                                     Edit
                                 </a>
                             </li>
